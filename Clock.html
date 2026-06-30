@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>  
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body{
+        background-color: black;
+      }
+      
+      #circle-outer{
+        height: 300px;
+        width: 300px; 
+        background-image: url("https://www.shutterstock.com/image-vector/clock-face-1-600nw-2319971333.jpg");
+        background-position: center;
+        background-size: 320px;
+        border-radius: 500px; 
+      
+        #second-circle { 
+          height: 300px;
+          width: 300px;
+          background-color: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 500px;
+          position: absolute;
+        
+          #second{ 
+            height: 3px;
+            width: 230px;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            transform: rotate(-90deg);
+      
+            #secorn-hidden-side{
+              height: 100%;
+              width: 50%;
+              background-color: transparent;
+            }
+            #secorn-visible-side{
+              height: 100%;
+              width: 50%;
+              background-color: rgb(20, 20, 19);
+              border-radius: 500px;
+            }
+          }
+        }
+      
+        #minute-circle { 
+          height: 300px;
+          width: 300px;
+          background-color: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 500px;
+          position: absolute;
+      
+          #minute{ 
+            height: 4px;
+            width: 180px;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            transform: rotate(-90deg);
+      
+            #minute-hidden-side{
+              height: 100%;
+              width: 50%;
+              background-color: transparent;
+            }
+            #minute-visible-side{
+              height: 100%;
+              width: 50%;
+              background-color: rgb(0, 0, 0);
+              border-radius: 500px;
+            }
+          }
+        }
+      
+      
+        #hour-circle { 
+          height: 300px;
+          width: 300px;
+          background-color: transparent;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 500px;
+          position: absolute;
+      
+          #hour{ 
+            height: 6px;
+            width: 140px;
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;  
+            transform: rotate(-90deg);
+      
+            #hour-hidden-side{
+              height: 100%;
+              width: 50%;
+              background-color: transparent;
+            }
+            #hour-visible-side{
+              height: 100%;
+              width: 50%;
+              background-color: rgb(0, 0, 0);
+              border-radius: 500px;
+            }
+          }
+        }
+      } 
+    </style>
+  </head>
+  <body>
+      <div id="circle-outer" > 
+        <div id="second-circle" >
+          <div id="second">
+            <div id="secorn-hidden-side"></div>
+            <div id="secorn-visible-side"></div>
+          </div>
+        </div>
+        <div id="minute-circle" >
+          <div id="minute">
+            <div id="minute-hidden-side"></div>
+            <div id="minute-visible-side"></div>
+          </div>
+        </div>
+        <div id="hour-circle" >
+          <div id="hour">
+            <div id="hour-hidden-side"></div>
+            <div id="hour-visible-side"></div>
+          </div>
+        </div>
+      </div>
+      <script> 
+        function setInitialClock() {
+        
+          const second = document.getElementById("second-circle");
+          const minute = document.getElementById("minute-circle");
+          const hour = document.getElementById("hour-circle");
+          
+          const now = new Date();
+          const current_hours = now.getHours();
+          const current_minutes = now.getMinutes();
+          const current_seconds = now.getSeconds(); 
+        
+          console.log(current_hours%12+":"+current_minutes+":"+current_seconds);
+           
+          let seconds_deg = (current_seconds*6)
+          let minutes_deg = (current_minutes*6)
+          let hours_deg = ((current_hours%12 * 30) + (current_minutes * 0.5))
+          second.style.rotate = `${seconds_deg}deg`;
+          minute.style.rotate = `${minutes_deg}deg`;
+          hour.style.rotate = `${hours_deg}deg`;
+         
+          setInterval(() => {
+            seconds_deg = (seconds_deg+6)%360; 
+            second.style.rotate = `${seconds_deg}deg`;
+        
+            if(seconds_deg === 0){
+              minutes_deg = (minutes_deg+6)%360;
+              minute.style.rotate = `${minutes_deg}deg`;
+              console.log(minutes_deg)
+        
+              if(minutes_deg === 0){ 
+                hours_deg = (hours_deg + 0.5)%360;
+                hour.style.rotate = `${hours_deg}deg`;
+                console.log(hours_deg);
+              }
+            }
+          }, 1000);
+        } 
+        setInitialClock() 
+      </script>
+  </body>
+</html>
